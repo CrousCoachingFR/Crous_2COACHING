@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css" />
 
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#1A1612" />
+  <meta name="theme-color" content="#FB6A3C" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="C_Coaching" />
@@ -22,7 +22,7 @@
     <aside class="shell__side">
       <a href="index.html" class="brand" style="color: var(--paper);">
         <span class="brand__mark">C</span>
-        <span>Crous<em style="font-style: italic; color: var(--blood)">_</em>Coaching</span>
+        <span>Crous<em style="font-style: normal; color: var(--blood)">_</em>Coaching</span>
       </a>
 
       <div class="kicker" style="color: var(--blood); margin-top: 24px;">⚡ Console admin</div>
@@ -36,7 +36,7 @@
       <div class="shell__user">
         <div class="avatar" id="userInitial">?</div>
         <div style="flex: 1; min-width: 0;">
-          <div id="userName" style="font-family: var(--ff-display); font-style: italic; font-size: 18px; overflow: hidden; text-overflow: ellipsis;">…</div>
+          <div id="userName" style="font-family: var(--ff-display); font-style: normal; font-size: 18px; overflow: hidden; text-overflow: ellipsis;">…</div>
           <div class="kicker" style="color: var(--blood);">Administrateur</div>
         </div>
         <button id="logoutBtn" title="Déconnexion" style="cursor: pointer; color: var(--paper); font-family: var(--ff-mono); font-size: 14px;">↪</button>
@@ -97,19 +97,19 @@
         <div class="grid-meta">
           <div style="border: 1px solid var(--ink); padding: 18px;">
             <div class="kicker" style="color: var(--stone);">Email</div>
-            <div id="editEmail" style="font-family: var(--ff-display); font-style: italic; font-size: 22px; margin-top: 4px;">—</div>
+            <div id="editEmail" style="font-family: var(--ff-display); font-style: normal; font-size: 22px; margin-top: 4px;">—</div>
           </div>
           <div style="border: 1px solid var(--ink); padding: 18px;">
             <div class="kicker" style="color: var(--stone);">Métriques</div>
             <div style="display:flex; gap: 8px; align-items: center;">
               <input id="editMetrics" placeholder="ex. 28 ans · 82 kg · 178 cm"
-                style="font-family: var(--ff-display); font-style: italic; font-size: 20px; flex: 1; border: none; outline: none; padding: 6px 0;"/>
+                style="font-family: var(--ff-display); font-style: normal; font-size: 20px; flex: 1; border: none; outline: none; padding: 6px 0;"/>
               <button class="btn btn--ghost" id="saveMetrics" style="padding: 8px 12px; font-size: 10px;">Maj</button>
             </div>
           </div>
           <div style="border: 1px solid var(--ink); padding: 18px;">
             <div class="kicker" style="color: var(--stone);">Dernière mise à jour</div>
-            <div id="editUpdated" style="font-family: var(--ff-display); font-style: italic; font-size: 22px;">—</div>
+            <div id="editUpdated" style="font-family: var(--ff-display); font-style: normal; font-size: 22px;">—</div>
           </div>
         </div>
 
@@ -154,7 +154,7 @@
           </form>
         </div>
         <div class="ed-panel" data-ed="notes" style="display:none;">
-          <textarea id="edNotes" style="width: 100%; min-height: 320px; font-family: var(--ff-display); font-style: italic; font-size: 22px; line-height: 1.5; padding: 24px; border: 1px solid var(--ink); background: var(--paper-2);" placeholder="Notes du coach pour cet athlète…"></textarea>
+          <textarea id="edNotes" style="width: 100%; min-height: 320px; font-family: var(--ff-display); font-style: normal; font-size: 22px; line-height: 1.5; padding: 24px; border: 1px solid var(--ink); background: var(--paper-2);" placeholder="Notes du coach pour cet athlète…"></textarea>
           <div style="margin-top: 20px;"><button class="btn" id="edSaveNotes">Enregistrer la note</button></div>
         </div>
       </section>
@@ -167,7 +167,7 @@
       <span class="modal__close" id="modalClose">×</span>
       <div class="kicker" style="color: var(--blood);">Nouvel athlète</div>
       <h2 class="display" style="font-size: 48px; margin: 8px 0 24px;">Générer une invitation.</h2>
-      <p style="font-family: var(--ff-display); font-style: italic; font-size: 16px; color: var(--stone); margin-bottom: 20px;">
+      <p style="font-family: var(--ff-display); font-style: normal; font-size: 16px; color: var(--stone); margin-bottom: 20px;">
         Le lien généré est valable <strong>48h</strong> et à usage unique. Envoyez-le à l'athlète par WhatsApp —
         il lui ouvrira directement la création de son espace, email pré-rempli.
       </p>
@@ -249,7 +249,7 @@
       document.getElementById("countProto").textContent = withProto;
 
       const list = document.getElementById("clientList");
-      list.innerHTML = rows.join("") || `<div style="padding: 40px 0; font-family: var(--ff-display); font-style: italic; font-size: 22px; color: var(--stone);">Aucun athlète encore — créez le premier avec le bouton ci-dessus.</div>`;
+      list.innerHTML = rows.join("") || `<div style="padding: 40px 0; font-family: var(--ff-display); font-style: normal; font-size: 22px; color: var(--stone);">Aucun athlète encore — créez le premier avec le bouton ci-dessus.</div>`;
       list.querySelectorAll(".client-row").forEach(row => {
         row.addEventListener("click", () => openEditor(row.dataset));
       });
@@ -259,7 +259,7 @@
       const inquiries = await listInquiries();
       const list = document.getElementById("inquiriesList");
       if (!inquiries.length) {
-        list.innerHTML = `<div style="padding: 40px 0; font-family: var(--ff-display); font-style: italic; font-size: 22px; color: var(--stone);">Aucune candidature reçue pour l'instant.</div>`;
+        list.innerHTML = `<div style="padding: 40px 0; font-family: var(--ff-display); font-style: normal; font-size: 22px; color: var(--stone);">Aucune candidature reçue pour l'instant.</div>`;
         return;
       }
 
@@ -283,7 +283,7 @@
           <header style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; gap: 12px; flex-wrap: wrap;">
             <div style="display:flex; align-items: baseline; gap: 12px; flex-wrap: wrap;">
               <span class="stat-num" style="font-size: 28px; color: var(--blood);">#${String(k+1).padStart(2,'0')}</span>
-              <span style="font-family: var(--ff-display); font-style: italic; font-size: 28px;">${escapeHtml(inq.fullName||"—")}</span>
+              <span style="font-family: var(--ff-display); font-style: normal; font-size: 28px;">${escapeHtml(inq.fullName||"—")}</span>
             </div>
             <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
               <span class="tag" style="background: ${s.labelBg}; color: ${s.labelColor}; border-color: ${s.border};">${s.label}</span>
@@ -297,7 +297,7 @@
             <div><strong style="color: var(--ink);">Expérience</strong><br/>${escapeHtml(inq.experience||"—")}</div>
           </div>
 
-          <p style="font-family: var(--ff-display); font-style: italic; font-size: 18px; line-height: 1.5; margin-bottom: 12px;">${escapeHtml(inq.goals||"")}</p>
+          <p style="font-family: var(--ff-display); font-style: normal; font-size: 18px; line-height: 1.5; margin-bottom: 12px;">${escapeHtml(inq.goals||"")}</p>
           ${inq.notes ? `<p style="font-family: var(--ff-body); font-size: 14px; color: var(--stone); margin-bottom: 16px;">${escapeHtml(inq.notes)}</p>` : ""}
 
           <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; padding-top: 16px; border-top: 1px solid ${s.border};">
@@ -362,7 +362,7 @@
       const c = document.getElementById(containerId);
       c.innerHTML = "";
       if (!items.length) {
-        c.innerHTML = `<div style="padding: 32px 0; font-family: var(--ff-display); font-style: italic; font-size: 22px; color: var(--stone); border-bottom: 1px solid var(--ink);">Aucune entrée encore.</div>`;
+        c.innerHTML = `<div style="padding: 32px 0; font-family: var(--ff-display); font-style: normal; font-size: 22px; color: var(--stone); border-bottom: 1px solid var(--ink);">Aucune entrée encore.</div>`;
         return;
       }
       items.forEach((e, i) => {

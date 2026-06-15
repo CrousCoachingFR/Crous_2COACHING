@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crous_Coaching — Espace athlète</title>
+  <title>Crous_Coaching — Espace membre</title>
   <link rel="stylesheet" href="style.css" />
 
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#1A1612" />
+  <meta name="theme-color" content="#FB6A3C" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="C_Coaching" />
@@ -22,10 +22,10 @@
     <aside class="shell__side">
       <a href="index.html" class="brand" style="color: var(--paper);">
         <span class="brand__mark">C</span>
-        <span>Crous<em style="font-style: italic; color: var(--blood)">_</em>Coaching</span>
+        <span>Crous<em style="font-style: normal; color: var(--blood)">_</em>Coaching</span>
       </a>
 
-      <div class="kicker" style="color: #8E8779; margin-top: 24px;">Espace athlète · privé</div>
+      <div class="kicker" style="color: #8E8779; margin-top: 24px;">Espace membre · privé</div>
 
       <nav class="side-nav">
         <a href="#" data-panel="overview" class="is-active"><span class="ix">00</span> Aperçu</a>
@@ -38,7 +38,7 @@
       <div class="shell__user">
         <div class="avatar" id="userInitial">?</div>
         <div style="flex: 1; min-width: 0;">
-          <div id="userName" style="font-family: var(--ff-display); font-style: italic; font-size: 18px; overflow: hidden; text-overflow: ellipsis;">…</div>
+          <div id="userName" style="font-family: var(--ff-display); font-style: normal; font-size: 18px; overflow: hidden; text-overflow: ellipsis;">…</div>
           <div id="userRole" class="kicker" style="color: #8E8779;">—</div>
         </div>
         <button id="logoutBtn" title="Déconnexion" style="cursor: pointer; color: var(--paper); font-family: var(--ff-mono); font-size: 14px;">↪</button>
@@ -84,7 +84,7 @@
             <div class="section-tag__num">⌗</div>
             <div class="section-tag__txt">Dernière note du coach</div>
           </div>
-          <div id="latestNote" style="font-family: var(--ff-display); font-style: italic; font-size: 28px; line-height: 1.35; max-width: 60ch;">
+          <div id="latestNote" style="font-family: var(--ff-display); font-style: normal; font-size: 28px; line-height: 1.35; max-width: 60ch;">
             Aucune note pour l'instant.
           </div>
         </div>
@@ -137,7 +137,7 @@
           <div class="kicker" style="color: var(--blood);">⚠ Section confidentielle</div>
         </div>
 
-        <p style="font-family: var(--ff-display); font-style: italic; font-size: 20px; max-width: 60ch; margin-bottom: 32px; color: var(--stone);">
+        <p style="font-family: var(--ff-display); font-style: normal; font-size: 20px; max-width: 60ch; margin-bottom: 32px; color: var(--stone);">
           Si vous suivez un cycle, consignez ici molécules, dosages et durée.
           Visible uniquement par vous et votre coach. Bilans sanguins à joindre par email.
         </p>
@@ -158,7 +158,7 @@
           <div class="kicker">Messagerie asynchrone</div>
         </div>
 
-        <textarea id="notesArea" style="width: 100%; min-height: 360px; font-family: var(--ff-display); font-style: italic; font-size: 22px; line-height: 1.5; padding: 24px; border: 1px solid var(--ink); background: var(--paper-2);"
+        <textarea id="notesArea" style="width: 100%; min-height: 360px; font-family: var(--ff-display); font-style: normal; font-size: 22px; line-height: 1.5; padding: 24px; border: 1px solid var(--ink); background: var(--paper-2);"
           placeholder="Notes laissées par votre coach apparaîtront ici…"></textarea>
         <div style="margin-top: 20px; display: flex; gap: 12px; align-items: center;">
           <button class="btn" id="saveNotes">Enregistrer</button>
@@ -224,7 +224,7 @@
       const c = document.getElementById(containerId);
       c.innerHTML = "";
       if (items.length === 0) {
-        c.innerHTML = `<div style="padding: 32px 0; font-family: var(--ff-display); font-style: italic; font-size: 22px; color: var(--stone); border-bottom: 1px solid var(--ink);">Aucune entrée — utilisez le formulaire ci-dessous.</div>`;
+        c.innerHTML = `<div style="padding: 32px 0; font-family: var(--ff-display); font-style: normal; font-size: 22px; color: var(--stone); border-bottom: 1px solid var(--ink);">Aucune entrée — utilisez le formulaire ci-dessous.</div>`;
         return;
       }
       items.forEach((e, i) => {

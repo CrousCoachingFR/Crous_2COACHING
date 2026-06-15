@@ -5,13 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crous_Coaching</title>
   <link rel="stylesheet" href="style.css" />
-
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#1A1612" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="C_Coaching" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
 </head>
 <body>
 
@@ -21,40 +14,26 @@
     <div class="masthead__inner">
       <a href="index.html" class="brand">
         <span class="brand__mark">C</span>
-        <span>Crous<em style="font-style: italic; color: var(--blood)">_</em>Coaching</span>
+        <span>Crous<em style="font-style: normal; color: var(--blood)">_</em>Coaching</span>
       </a>
       <nav class="nav-links">
-        <a href="index.html">Doctrine</a>
-        <a href="coaching.html" class="is-active">Coaching</a>
-        <a href="index.html#manifeste">Manifeste</a>
-        <a href="login.html">Espace athlète</a>
+        <a href="index.html">Accueil</a>
+        <a href="coaching.html" class="is-active">Le coaching</a>
+        <a href="index.html#manifeste">L'approche</a>
+        <a href="login.html">Espace membre</a>
       </nav>
-      <a href="#postuler" class="nav-cta">Postuler</a>
-      <button class="burger" id="burgerBtn" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+      <a href="#postuler" class="nav-cta">Commencer</a>
     </div>
   </header>
 
-  <div class="nav-drawer" id="navDrawer">
-    <nav>
-      <a href="index.html">Doctrine</a>
-      <a href="coaching.html">Coaching</a>
-      <a href="index.html#manifeste">Manifeste</a>
-      <a href="login.html">Espace athlète</a>
-    </nav>
-    <a href="#postuler" class="btn drawer-cta" style="margin-top: 40px; align-self: flex-start; border-color: var(--paper); color: var(--paper);">Postuler →</a>
-    <div class="drawer-footer">© 2026 Crous_Coaching</div>
-  </div>
-
   <section style="border-bottom: 1px solid var(--ink); padding: 80px 0 40px;">
     <div class="wrap">
-      <div class="kicker" style="margin-bottom: 24px;">— Programmes 2026 / Vol. II</div>
+      <div class="kicker" style="margin-bottom: 24px;">— Les formules 2026</div>
       <h1 class="display" style="font-size: clamp(64px, 13vw, 200px); max-width: 12ch;">
-        Un <em>cadre</em>. Une exigence.
+        Un <em>cadre</em> rien que pour toi.
       </h1>
-      <p style="font-family: var(--ff-display); font-style: italic; font-size: clamp(20px, 2vw, 28px); max-width: 60ch; margin-top: 32px; font-weight: 300;">
-        Chaque programme est conçu pour un type d'athlète précis.
+      <p style="font-family: var(--ff-display); font-style: normal; font-weight: 400; font-size: clamp(20px, 2vw, 28px); max-width: 60ch; margin-top: 32px;">
+        On choisit ensemble la formule qui colle à ton niveau, ton emploi du temps et tes objectifs.
       </p>
     </div>
   </section>
@@ -63,43 +42,55 @@
     <div class="wrap">
       <div class="section-tag">
         <div class="section-tag__num">A</div>
-        <div class="section-tag__txt">Choisir un cadre</div>
+        <div class="section-tag__txt">Choisir ta formule</div>
       </div>
 
-      <div class="grid-3">
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
 
-        <div class="grid-spacer"></div>
+        <div></div>
         <article class="card">
           <div class="card__num">N°01 — Essentiel</div>
           <h3 class="card__title">Foundation</h3>
           <p style="color: var(--stone); font-size: 14px; max-width: 32ch;">
-            Pour celles et ceux qui veulent un plan sérieux sans suivi quotidien.
-            Idéal en sortie d'autodidactie.
+            Pour celles et ceux qui veulent un plan sérieux et bien construit, sans suivi quotidien.
+            Parfait pour passer un cap en autonomie.
           </p>
           <ul>
-            li>Support WhatsApp</li>
-            <li>Plan macros & timing</li>
-            <li>Accès espace athlète</li>
-            <li>Ajustements en cours de cycle</li>
-            <li>Refonte du plan alimentaire suivant tes convenances</li>
-            <li>Refonte du plan training en fonction de tes besoins</li>
-            <li>Aide à une analyse bloodwork</li>
-            <li>Choix molécules &amp; dosages</li>
-            <li>Suivi marqueurs santé</li>
+            <li>Plan nutrition initial</li>
+            <li>Support WhatsApp</li>
+            <li>Accès espace membre</li>
+            <li>Et plus encore !</li>
           </ul>
           <div class="card__price">
             75<small style="display:inline; font-size: 28px;">€</small>
-            <small>Mois : engagement 1 mois</small>
+            <small>Engagement 1 mois</small>
           </div>
-          <a href="#postuler" class="btn btn--ghost" style="margin-top: 16px;">Postuler →</a>
+          <a href="#postuler" class="nav-cta">Choisir cette formule</a>
+      <button class="burger" id="burgerBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="nav-drawer" id="navDrawer">
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="coaching.html">Le coaching</a>
+      <a href="index.html#manifeste">L'approche</a>
+      <a href="login.html">Espace membre</a>
+    </nav>
+    <a href="#postuler" class="btn drawer-cta" style="margin-top: 40px; align-self: flex-start; border-color: var(--paper); color: var(--paper);">Commencer →</a>
+    <div class="drawer-footer">© 2026 Crous_Coaching</div>
+  </div>
+
         </article>
-        <div class="grid-spacer"></div>
+        <div></div>
 
       </div>
 
       <p class="kicker" style="margin-top: 40px; color: var(--stone); max-width: 70ch;">
-        ⓘ Toutes les candidatures passent par une examination avant validation.
-        Je n'accepte pas tout le monde, c'est ce qui garantit la qualité du suivi.
+        ⓘ On commence toujours par un petit échange, simplement pour cerner tes objectifs et
+        construire ensemble le suivi qui te ressemble. Pas de niveau minimum requis : juste l'envie d'avancer.
       </p>
     </div>
   </section>
@@ -115,7 +106,7 @@
         <thead>
           <tr style="border-bottom: 4px solid var(--ink);">
             <th style="text-align: left; padding: 18px 0; font-family: var(--ff-mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase;">Inclusions</th>
-            <th style="text-align: center; padding: 18px 0; font-family: var(--ff-display); font-style: italic; font-size: 28px;">Foundation</th>
+            <th style="text-align: center; padding: 18px 0; font-family: var(--ff-display); font-style: normal; font-size: 28px;">Foundation</th>
           </tr>
         </thead>
         <tbody style="font-size: 15px;">
@@ -133,20 +124,20 @@
     <div class="wrap">
       <div class="section-tag">
         <div class="section-tag__num">C</div>
-        <div class="section-tag__txt">Candidater — formulaire d'entretien</div>
+        <div class="section-tag__txt">Faisons connaissance</div>
       </div>
 
-      <div class="grid-apply">
+      <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px;">
 
         <aside>
           <h2 class="display" style="font-size: clamp(40px, 6vw, 84px);">
-            Une <em>candidature</em> sérieuse mérite des réponses sérieuses.
+            Parle-moi un peu de <em>toi</em>.
           </h2>
-          <p style="font-family: var(--ff-display); font-style: italic; font-size: 20px; margin-top: 24px; max-width: 36ch;">
-            Réponse sous 48h. Si je ne peux pas vous accompagner, je vous le dirai franchement.
+          <p style="font-family: var(--ff-display); font-style: normal; font-weight: 400; font-size: 20px; margin-top: 24px; max-width: 36ch;">
+            Je te réponds sous 48h, personnellement. Et si une autre approche te conviendrait mieux, je te le dirai en toute transparence.
           </p>
-          <div style="margin-top: 40px; padding-top: 24px; border-top: 4px solid var(--ink);">
-            <div class="kicker">Disponibilité actuelle</div>
+          <div style="margin-top: 40px; padding-top: 24px; border-top: 3px solid var(--blood); border-radius: 2px;">
+            <div class="kicker">Places disponibles</div>
             <div style="display: flex; gap: 12px; align-items: baseline; margin-top: 8px;">
               <span class="stat-num" style="font-size: 56px;">??</span>
             </div>
@@ -171,7 +162,7 @@
           </div>
 
           <div class="field">
-            <label>04 / Cadre souhaité</label>
+            <label>04 / Formule souhaitée</label>
             <select name="program" required>
               <option value="">— Sélectionnez —</option>
               <option value="Foundation">N°01 — Foundation (75€/mois)</option>
@@ -201,8 +192,8 @@
           </div>
 
           <div style="margin-top: 32px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
-            <button type="submit" class="btn">Envoyer la candidature</button>
-            <span class="kicker" style="color: var(--stone);">— Une réponse vous sera apportée dans les plus brefs délais.</span>
+            <button type="submit" class="btn">Envoyer ma demande</button>
+            <span class="kicker" style="color: var(--stone);">— Je te réponds vite, promis.</span>
           </div>
 
           <p id="formStatus" class="kicker" style="margin-top: 18px; color: var(--blood); min-height: 16px;"></p>
@@ -218,21 +209,21 @@
         <div>
           <div class="brand" style="color: var(--paper); margin-bottom: 16px;">
             <span class="brand__mark">C</span>
-            <span>Crous<em style="font-style: italic; color: var(--blood)">_</em>Coaching</span>
+            <span>Crous<em style="font-style: normal; color: var(--blood)">_</em>Coaching</span>
           </div>
-          <p style="font-family: var(--ff-display); font-style: italic; font-size: 20px; max-width: 32ch;">
-            Coaching musculation, nutrition &amp; protocole. Athlètes engagés uniquement.
+          <p style="font-family: var(--ff-display); font-style: normal; font-size: 20px; max-width: 32ch;">
+            Coaching musculation &amp; nutrition. Ouvert à tous les niveaux.
           </p>
         </div>
         <div><h4>Navigation</h4><ul>
-          <li><a href="index.html">Doctrine</a></li>
-          <li><a href="coaching.html">Postuler</a></li>
-          <li><a href="login.html">Espace athlète</a></li>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="coaching.html">Commencer</a></li>
+          <li><a href="login.html">Espace membre</a></li>
         </ul></div>
         <div><h4>Services</h4><ul>
           <li><a href="#offres">Foundation</a></li>
-          <li><a href="#offres">Doctrine</a></li>
-          <li><a href="#offres">Protocole</a></li>
+          <li><a href="#offres">Nutrition</a></li>
+          <li><a href="#offres">Suivi perso</a></li>
         </ul></div>
         <div><h4>Contact</h4><ul>
           <li><a href="mailto:hello@crous-coaching.fr">SOON</a></li>
@@ -241,13 +232,11 @@
       </div>
       <div class="colophon__bottom">
         <span>© 2026 Crous_Coaching</span>
-        <span>Vol. I — N°01 / 2026</span>
+        <span>Coaching musculation · nutrition</span>
         <span>Lyon · France</span>
       </div>
     </div>
   </footer>
-
-  <div id="toast" class="toast">Candidature envoyée, une réponse vous sera transmise dans les plus brefs délais.</div>
 
   <script type="module">
     import { firebaseConfig } from "./firebase-config.js";
@@ -259,12 +248,11 @@
       const app = initializeApp(firebaseConfig);
       db = getFirestore(app);
     } catch (e) {
-      console.warn("Firebase non configuré — voir assets/js/firebase-config.js. Le formulaire utilisera le mode local.", e);
+      console.warn("Firebase non configuré — voir firebase-config.js. Le formulaire utilisera le mode local.", e);
     }
 
     const form = document.getElementById("inquiryForm");
     const status = document.getElementById("formStatus");
-    const toast = document.getElementById("toast");
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -285,10 +273,8 @@
           localStorage.setItem("crous_inquiries", JSON.stringify(local));
         }
         form.reset();
-        status.textContent = "✓ Candidature reçue. Je reviens vers vous sous 48h.";
+        status.textContent = "✓ Demande reçue. Je reviens vers toi sous 48h.";
         status.style.color = "var(--blood)";
-        toast.classList.add("in");
-        setTimeout(() => toast.classList.remove("in"), 3500);
       } catch (err) {
         console.error(err);
         status.textContent = "Erreur — merci de réessayer ou écrire à hello@crous-coaching.fr";
@@ -320,21 +306,13 @@
       navDrawer.classList.toggle('open');
       document.body.style.overflow = navDrawer.classList.contains('open') ? 'hidden' : '';
     });
-    navDrawer.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        burgerBtn.classList.remove('open');
-        navDrawer.classList.remove('open');
-        document.body.style.overflow = '';
-      });
-    });
+    navDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      burgerBtn.classList.remove('open');
+      navDrawer.classList.remove('open');
+      document.body.style.overflow = '';
+    }));
   </script>
 
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js").catch(console.warn);
-      });
-    }
-  </script>
+  
 </body>
 </html>
