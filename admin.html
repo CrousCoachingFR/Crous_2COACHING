@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crous_Coaching — Administration</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1A1612" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="C_Coaching" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+</head>
+<body>
+
+  <div class="cursor-dot" id="cursor"></div>
+
+  <div class="shell">
+
+    <aside class="shell__side">
+      <a href="index.html" class="brand" style="color: var(--paper);">
+        <span class="brand__mark">C</span>
+        <span>Crous<em style="font-style: italic; color: var(--blood)">_</em>Coaching</span>
+      </a>
+
+      <div class="kicker" style="color: var(--blood); margin-top: 24px;">⚡ Console admin</div>
+
+      <nav class="side-nav">
+        <a href="#" data-panel="athletes" class="is-active"><span class="ix">01</span> Athlètes</a>
+        <a href="#" data-panel="inquiries"><span class="ix">02</span> Candidatures</a>
+        <a href="#" data-panel="editor" id="editorLink" style="display:none;"><span class="ix">→</span> Profil sélectionné</a>
+      </nav>
+
+      <div class="shell__user">
+        <div class="avatar" id="userInitial">?</div>
+        <div style="flex: 1; min-width: 0;">
+          <div id="userName" style="font-family: var(--ff-display); font-style: italic; font-size: 18px; overflow: hidden; text-overflow: ellipsis;">…</div>
+          <div class="kicker" style="color: var(--blood);">Administrateur</div>
+        </div>
+        <button id="logoutBtn" title="Déconnexion" style="cursor: pointer; color: var(--paper); font-family: var(--ff-mono); font-size: 14px;">↪</button>
+      </div>
+    </aside>
+
+    <main class="shell__main">
+
+      <section class="panel is-active" data-panel="athletes">
+        <div class="panel-head">
+          <h1><span class="num">01</span><em>Athlètes</em> suivis.</h1>
+          <div class="kicker">Cliquer sur une ligne pour éditer son espace</div>
+        </div>
+
+        <div class="admin-stats">
+          <div style="padding: 24px; border-right: 1px solid var(--ink);">
+            <div class="stat-num" style="font-size: 64px; color: var(--blood);" id="countTotal">0</div>
+            <div class="kicker" style="color: var(--stone);">Athlètes actifs</div>
+          </div>
+          <div style="padding: 24px; border-right: 1px solid var(--ink);">
+            <div class="stat-num" style="font-size: 64px;" id="countTraining">0</div>
+            <div class="kicker" style="color: var(--stone);">Plans à jour</div>
+          </div>
+          <div style="padding: 24px; border-right: 1px solid var(--ink);">
+            <div class="stat-num" style="font-size: 64px;" id="countProto">0</div>
+            <div class="kicker" style="color: var(--stone);">Sous protocole</div>
+          </div>
+          <div style="padding: 24px;">
+            <div class="stat-num" style="font-size: 64px;" id="countInquiries">0</div>
+            <div class="kicker" style="color: var(--stone);">Candidatures ouvertes</div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px;">
+          <div class="kicker">Roster — édition</div>
+          <button id="addClientBtn" class="btn btn--ghost" style="padding: 12px 18px;">+ Inviter un athlète</button>
+        </div>
+
+        <div id="clientList" style="border-top: 1px solid var(--ink);"></div>
+      </section>
+
+      <section class="panel" data-panel="inquiries">
+        <div class="panel-head">
+          <h1><span class="num">02</span><em>Candidatures</em> reçues.</h1>
+          <div class="kicker">Demandes via le formulaire commercial</div>
+        </div>
+        <div id="inquiriesList"></div>
+      </section>
+
+      <section class="panel" data-panel="editor">
+        <div class="panel-head">
+          <h1><span class="num">⌗</span><em id="editName">—</em></h1>
+          <div>
+            <button class="btn btn--ghost" id="backToList" style="padding: 12px 18px;">← Retour au roster</button>
+          </div>
+        </div>
+
+        <div class="grid-meta">
+          <div style="border: 1px solid var(--ink); padding: 18px;">
+            <div class="kicker" style="color: var(--stone);">Email</div>
+            <div id="editEmail" style="font-family: var(--ff-display); font-style: italic; font-size: 22px; margin-top: 4px;">—</div>
+          </div>
+          <div style="border: 1px solid var(--ink); padding: 18px;">
+            <div class="kicker" style="color: var(--stone);">Métriques</div>
+            <div style="display:flex; gap: 8px; align-items: center;">
+              <input id="editMetrics" placeholder="ex. 28 ans · 82 kg · 178 cm"
+                style="font-family: var(--ff-display); font-style: italic; font-size: 20px; flex: 1; border: none; outline: none; padding: 6px 0;"/>
+              <button class="btn btn--ghost" id="saveMetrics" style="padding: 8px 12px; font-size: 10px;">Maj</button>
+            </div>
+          </div>
+          <div style="border: 1px solid var(--ink); padding: 18px;">
+            <div class="kicker" style="color: var(--stone);">Dernière mise à jour</div>
+            <div id="editUpdated" style="font-family: var(--ff-display); font-style: italic; font-size: 22px;">—</div>
+          </div>
+        </div>
+
+        <div class="ed-tabs">
+          <button class="ed-tab is-active" data-ed="training">01 — Entraînement</button>
+          <button class="ed-tab" data-ed="diet">02 — Nutrition</button>
+          <button class="ed-tab" data-ed="protocol">03 — Protocole</button>
+          <button class="ed-tab" data-ed="notes">04 — Notes</button>
+        </div>
+
+        <div class="ed-panel is-active" data-ed="training">
+          <div class="entry-list" id="edTrainList"></div>
+          <form class="entry-form" id="edTrainForm">
+            <div class="field"><label>Jour</label><input type="text" name="day" placeholder="Lun" required maxlength="3"/></div>
+            <div class="field"><label>Exercice</label><input type="text" name="name" required/></div>
+            <div class="field"><label>Travail / Charge</label><input type="text" name="work" required/></div>
+            <button class="btn" type="submit">+ Ajouter</button>
+          </form>
+        </div>
+        <div class="ed-panel" data-ed="diet" style="display:none;">
+          <div class="entry-list" id="edDietList"></div>
+          <form class="entry-form" id="edDietForm">
+            <div class="field"><label>Repas</label>
+              <select name="day" required>
+                <option value="P-DEJ">Petit-déj.</option><option value="DEJ">Déj.</option>
+                <option value="GOÛ">Goûter</option><option value="DÎN">Dîner</option>
+                <option value="INTRA">Intra</option><option value="POST">Post</option>
+              </select>
+            </div>
+            <div class="field"><label>Description</label><input type="text" name="name" required/></div>
+            <div class="field"><label>Macros / kcal</label><input type="text" name="work" required/></div>
+            <button class="btn" type="submit">+ Ajouter</button>
+          </form>
+        </div>
+        <div class="ed-panel" data-ed="protocol" style="display:none;">
+          <div class="entry-list" id="edProtoList"></div>
+          <form class="entry-form" id="edProtoForm">
+            <div class="field"><label>Molécule</label><input type="text" name="day" required/></div>
+            <div class="field"><label>Dosage / Fréquence</label><input type="text" name="name" required/></div>
+            <div class="field"><label>Durée &amp; notes</label><input type="text" name="work" required/></div>
+            <button class="btn" type="submit">+ Ajouter</button>
+          </form>
+        </div>
+        <div class="ed-panel" data-ed="notes" style="display:none;">
+          <textarea id="edNotes" style="width: 100%; min-height: 320px; font-family: var(--ff-display); font-style: italic; font-size: 22px; line-height: 1.5; padding: 24px; border: 1px solid var(--ink); background: var(--paper-2);" placeholder="Notes du coach pour cet athlète…"></textarea>
+          <div style="margin-top: 20px;"><button class="btn" id="edSaveNotes">Enregistrer la note</button></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="modalClient" class="modal">
+    <div class="modal__card">
+      <span class="modal__close" id="modalClose">×</span>
+      <div class="kicker" style="color: var(--blood);">Nouvel athlète</div>
+      <h2 class="display" style="font-size: 48px; margin: 8px 0 24px;">Générer une invitation.</h2>
+      <p style="font-family: var(--ff-display); font-style: italic; font-size: 16px; color: var(--stone); margin-bottom: 20px;">
+        Le lien généré est valable <strong>48h</strong> et à usage unique. Envoyez-le à l'athlète par WhatsApp —
+        il lui ouvrira directement la création de son espace, email pré-rempli.
+      </p>
+      <form id="newClientForm">
+        <div class="field"><label>Nom complet</label><input type="text" name="displayName" required/></div>
+        <div class="field"><label>Email</label><input type="email" name="email" required/></div>
+        <div class="field"><label>Métriques (optionnel)</label><input type="text" name="metrics" placeholder="ex. 28 ans · 82 kg · 178 cm"/></div>
+        <button type="submit" class="btn" style="margin-top: 24px; width: 100%; justify-content: center;">Générer le lien d'invitation</button>
+        <p id="newClientStatus" class="kicker" style="margin-top: 12px; color: var(--blood); min-height: 16px;"></p>
+      </form>
+      <div id="inviteResult" style="display:none; margin-top: 8px; border: 1px solid var(--ink); padding: 16px;">
+        <div class="kicker" style="color: var(--stone); margin-bottom: 8px;">Lien d'invitation — expire dans 48h</div>
+        <div style="display:flex; gap: 8px;">
+          <input id="inviteLinkInput" readonly style="flex:1; font-family: var(--ff-mono); font-size: 12px; border: 1px solid var(--ink); padding: 10px; background: var(--paper-2);"/>
+          <button type="button" class="btn btn--ghost" id="copyInviteBtn" style="padding: 10px 16px; font-size: 11px;">Copier</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Enregistré</div>
+
+  <script type="module">
+    import { requireAuth, signOutUser, createInvite } from "./auth.js";
+    import { loadProfile, saveProfile, newEntry, listAthletes, listInquiries, deleteInquiry, updateInquiryStatus } from "./profile.js";
+
+    const admin = await requireAuth("admin");
+    if (!admin) throw new Error("redirect");
+
+    document.getElementById("userName").textContent = admin.displayName || admin.email;
+    document.getElementById("userInitial").textContent = (admin.displayName || admin.email).trim().charAt(0).toUpperCase();
+    document.getElementById("logoutBtn").addEventListener("click", async () => { await signOutUser(); window.location.href = "login.html"; });
+
+    const links = document.querySelectorAll(".side-nav a");
+    const panels = document.querySelectorAll(".panel");
+    function showPanel(name) {
+      links.forEach(a => a.classList.toggle("is-active", a.dataset.panel === name));
+      panels.forEach(p => p.classList.toggle("is-active", p.dataset.panel === name));
+    }
+    links.forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); showPanel(a.dataset.panel); }));
+    document.getElementById("backToList").addEventListener("click", () => showPanel("athletes"));
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("in");
+      clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("in"), 2200);
+    }
+    function escapeHtml(s) { return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+
+    async function refreshRoster() {
+      const athletes = await listAthletes();
+      const inquiries = await listInquiries();
+      document.getElementById("countTotal").textContent = athletes.length;
+      document.getElementById("countInquiries").textContent = inquiries.filter(i => (i.status||"pending") === "pending").length;
+
+      let withTraining = 0, withProto = 0;
+      const rows = await Promise.all(athletes.map(async (a, i) => {
+        const p = await loadProfile(a.uid);
+        if ((p.training||[]).length) withTraining++;
+        if ((p.protocol||[]).length) withProto++;
+        return `
+          <div class="client-row" data-uid="${a.uid}" data-name="${escapeHtml(a.displayName||a.email)}" data-email="${escapeHtml(a.email)}" data-metrics="${escapeHtml(a.metrics||'')}">
+            <div class="client-row__num">${String(i+1).padStart(2,'0')}</div>
+            <div>
+              <div class="client-row__name">${escapeHtml(a.displayName || a.email)}</div>
+              <div class="client-row__meta">${escapeHtml(a.email)}</div>
+            </div>
+            <div class="client-row__meta client-row__hide">${escapeHtml(a.metrics || '—')}</div>
+            <div class="client-row__meta client-row__hide">
+              ${(p.training||[]).length} séance(s) ·
+              ${(p.diet||[]).length} repas ·
+              ${(p.protocol||[]).length} molécule(s)
+            </div>
+            <div class="client-row__meta">→</div>
+          </div>
+        `;
+      }));
+      document.getElementById("countTraining").textContent = withTraining;
+      document.getElementById("countProto").textContent = withProto;
+
+      const list = document.getElementById("clientList");
+      list.innerHTML = rows.join("") || `<div style="padding: 40px 0; font-family: var(--ff-display); font-style: italic; font-size: 22px; color: var(--stone);">Aucun athlète encore — créez le premier avec le bouton ci-dessus.</div>`;
+      list.querySelectorAll(".client-row").forEach(row => {
+        row.addEventListener("click", () => openEditor(row.dataset));
+      });
+    }
+
+    async function refreshInquiries() {
+      const inquiries = await listInquiries();
+      const list = document.getElementById("inquiriesList");
+      if (!inquiries.length) {
+        list.innerHTML = `<div style="padding: 40px 0; font-family: var(--ff-display); font-style: italic; font-size: 22px; color: var(--stone);">Aucune candidature reçue pour l'instant.</div>`;
+        return;
+      }
+
+      list.innerHTML = "";
+
+      inquiries.forEach((inq, k) => {
+        const status = inq.status || "pending";
+        const id     = inq.id !== undefined ? inq.id : String(k);
+
+        const statusColors = {
+          pending:  { bg: "var(--paper)",  border: "var(--ink)",   label: "En attente", labelBg: "transparent", labelColor: "var(--stone)" },
+          accepted: { bg: "#F0FAF0",       border: "#2E7D32",      label: "Accepté",    labelBg: "#2E7D32",      labelColor: "#fff" },
+          refused:  { bg: "#FDF0F0",       border: "var(--blood)", label: "Refusé",     labelBg: "var(--blood)", labelColor: "#fff" },
+        };
+        const s = statusColors[status] || statusColors.pending;
+
+        const article = document.createElement("article");
+        article.dataset.id = id;
+        article.style.cssText = `border: 1px solid ${s.border}; padding: 28px; margin-bottom: 16px; background: ${s.bg}; transition: opacity .3s;`;
+        article.innerHTML = `
+          <header style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; gap: 12px; flex-wrap: wrap;">
+            <div style="display:flex; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+              <span class="stat-num" style="font-size: 28px; color: var(--blood);">#${String(k+1).padStart(2,'0')}</span>
+              <span style="font-family: var(--ff-display); font-style: italic; font-size: 28px;">${escapeHtml(inq.fullName||"—")}</span>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+              <span class="tag" style="background: ${s.labelBg}; color: ${s.labelColor}; border-color: ${s.border};">${s.label}</span>
+              <span class="tag tag--blood">${escapeHtml(inq.program||"—")}</span>
+            </div>
+          </header>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; font-family: var(--ff-mono); font-size: 12px; color: var(--stone); margin-bottom: 16px;">
+            <div><strong style="color: var(--ink);">Email</strong><br/>${escapeHtml(inq.email||"—")}</div>
+            <div><strong style="color: var(--ink);">Métriques</strong><br/>${escapeHtml(inq.metrics||"—")}</div>
+            <div><strong style="color: var(--ink);">Expérience</strong><br/>${escapeHtml(inq.experience||"—")}</div>
+          </div>
+
+          <p style="font-family: var(--ff-display); font-style: italic; font-size: 18px; line-height: 1.5; margin-bottom: 12px;">${escapeHtml(inq.goals||"")}</p>
+          ${inq.notes ? `<p style="font-family: var(--ff-body); font-size: 14px; color: var(--stone); margin-bottom: 16px;">${escapeHtml(inq.notes)}</p>` : ""}
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; padding-top: 16px; border-top: 1px solid ${s.border};">
+            ${status !== "accepted" ? `<button class="btn" data-action="accept" style="padding: 10px 18px; font-size: 11px; --bg: #2E7D32; border-color: #2E7D32;">✓ Accepter</button>` : ""}
+            ${status !== "refused"  ? `<button class="btn btn--ghost" data-action="refuse" style="padding: 10px 18px; font-size: 11px; border-color: var(--blood); color: var(--blood);">✗ Refuser</button>` : ""}
+            <button class="btn btn--ghost" data-action="delete" style="padding: 10px 18px; font-size: 11px; margin-left: auto;">🗑 Supprimer</button>
+          </div>
+        `;
+
+        article.querySelectorAll("[data-action]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const action = btn.dataset.action;
+            btn.disabled = true;
+            btn.textContent = "…";
+            try {
+              if (action === "delete") {
+                article.style.opacity = ".4";
+                await deleteInquiry(id);
+                article.remove();
+                await refreshRoster();
+                toast("Candidature supprimée");
+              } else {
+                const newStatus = action === "accept" ? "accepted" : "refused";
+                await updateInquiryStatus(id, newStatus);
+                toast(action === "accept" ? "Candidature acceptée" : "Candidature refusée");
+                await refreshInquiries();
+                await refreshRoster();
+              }
+            } catch(e) {
+              btn.disabled = false;
+              btn.textContent = "Erreur";
+              console.error(e);
+            }
+          });
+        });
+
+        list.appendChild(article);
+      });
+    }
+
+    let editing = null; 
+    async function openEditor(meta) {
+      const profile = await loadProfile(meta.uid);
+      editing = { uid: meta.uid, name: meta.name, email: meta.email, metrics: meta.metrics, profile };
+      document.getElementById("editName").textContent = meta.name;
+      document.getElementById("editEmail").textContent = meta.email;
+      document.getElementById("editMetrics").value = meta.metrics || "";
+      document.getElementById("editUpdated").textContent = profile.updatedAt ? new Date(profile.updatedAt).toLocaleString("fr-FR") : "jamais";
+      document.getElementById("editorLink").style.display = "";
+      renderEditor();
+      showPanel("editor");
+    }
+
+    function renderEditor() {
+      renderEntries("edTrainList", editing.profile.training, "training");
+      renderEntries("edDietList",  editing.profile.diet, "diet");
+      renderEntries("edProtoList", editing.profile.protocol, "protocol");
+      document.getElementById("edNotes").value = editing.profile.notes || "";
+    }
+
+    function renderEntries(containerId, items, section) {
+      const c = document.getElementById(containerId);
+      c.innerHTML = "";
+      if (!items.length) {
+        c.innerHTML = `<div style="padding: 32px 0; font-family: var(--ff-display); font-style: italic; font-size: 22px; color: var(--stone); border-bottom: 1px solid var(--ink);">Aucune entrée encore.</div>`;
+        return;
+      }
+      items.forEach((e, i) => {
+        const row = document.createElement("div");
+        row.className = "entry";
+        row.innerHTML = `
+          <div class="entry__day">${escapeHtml(e.day || (i+1))}</div>
+          <div class="entry__name">${escapeHtml(e.name||"")}</div>
+          <div class="entry__meta">${escapeHtml(e.work||"")}</div>
+          <div class="entry__del" data-id="${e.id}">Supprimer</div>
+        `;
+        c.appendChild(row);
+      });
+      c.querySelectorAll(".entry__del").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          editing.profile[section] = editing.profile[section].filter(x => x.id !== btn.dataset.id);
+          editing.profile = await saveProfile(editing.uid, editing.profile);
+          renderEditor(); toast("Entrée supprimée"); refreshRoster();
+        });
+      });
+    }
+
+    document.querySelectorAll(".ed-tab").forEach(t => t.addEventListener("click", () => {
+      const which = t.dataset.ed;
+      document.querySelectorAll(".ed-tab").forEach(x => {
+        x.classList.toggle("is-active", x.dataset.ed === which);
+      });
+      document.querySelectorAll(".ed-panel").forEach(p => p.style.display = (p.dataset.ed === which) ? "" : "none");
+    }));
+
+    function wireEdForm(formId, section) {
+      document.getElementById(formId).addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!editing) return;
+        const data = Object.fromEntries(new FormData(e.target).entries());
+        editing.profile[section].push(newEntry(section, data));
+        editing.profile = await saveProfile(editing.uid, editing.profile);
+        e.target.reset(); renderEditor(); toast("Ajouté"); refreshRoster();
+      });
+    }
+    wireEdForm("edTrainForm", "training");
+    wireEdForm("edDietForm", "diet");
+    wireEdForm("edProtoForm", "protocol");
+
+    document.getElementById("edSaveNotes").addEventListener("click", async () => {
+      if (!editing) return;
+      editing.profile.notes = document.getElementById("edNotes").value;
+      editing.profile = await saveProfile(editing.uid, editing.profile);
+      toast("Note enregistrée");
+    });
+
+    document.getElementById("saveMetrics").addEventListener("click", async () => {
+      if (!editing) return;
+      const newMetrics = document.getElementById("editMetrics").value;
+      const { db, auth } = await import("./assets/js/auth.js");
+      if (db) {
+        const { doc, updateDoc } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+        await updateDoc(doc(db, "users", editing.uid), { metrics: newMetrics });
+      } else {
+        const users = JSON.parse(localStorage.getItem("crous_demo_users") || "{}");
+        if (users[editing.email]) { users[editing.email].metrics = newMetrics; localStorage.setItem("crous_demo_users", JSON.stringify(users)); }
+      }
+      editing.metrics = newMetrics;
+      toast("Métriques à jour"); refreshRoster();
+    });
+
+    const modal = document.getElementById("modalClient");
+    document.getElementById("addClientBtn").addEventListener("click", () => {
+      document.getElementById("newClientForm").reset();
+      document.getElementById("newClientForm").style.display = "";
+      document.getElementById("newClientStatus").textContent = "";
+      document.getElementById("inviteResult").style.display = "none";
+      modal.classList.add("in");
+    });
+    document.getElementById("modalClose").addEventListener("click", () => modal.classList.remove("in"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("in"); });
+
+    document.getElementById("newClientForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      const status = document.getElementById("newClientStatus");
+      status.textContent = "Génération du lien…"; status.style.color = "var(--stone)";
+      try {
+        const token = await createInvite(data);
+        const link = `${window.location.origin}${window.location.pathname.replace(/admin\.html$/, "")}login.html?invite=${token}`;
+        document.getElementById("inviteLinkInput").value = link;
+        document.getElementById("inviteResult").style.display = "";
+        e.target.style.display = "none";
+        status.textContent = "";
+        toast("Invitation générée");
+      } catch (err) {
+        status.textContent = "✗ " + (err.message || "Erreur"); status.style.color = "var(--blood)";
+      }
+    });
+
+    document.getElementById("copyInviteBtn").addEventListener("click", () => {
+      const input = document.getElementById("inviteLinkInput");
+      input.select();
+      navigator.clipboard?.writeText(input.value);
+      toast("Lien copié — collez-le dans WhatsApp");
+    });
+
+    await refreshRoster();
+    await refreshInquiries();
+
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top  = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, button, .card').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('lg'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('lg'));
+    });
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(console.warn);
+      });
+    }
+  </script>
+</body>
+</html>
